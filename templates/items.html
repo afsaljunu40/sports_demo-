@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sports Items Store</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            margin: 50px auto;   /* centers the table */
+            border-collapse: collapse;
+            width: 70%;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #2a5298;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        input {
+            padding: 5px;
+            text-align: center;
+        }
+
+        button {
+            padding: 8px 12px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🛒 Sports Items Store</h1>
+
+{% if items %}
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Quantity</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.description }}</td>
+        <td>₹ {{ item.price }}</td>
+
+        <td>
+            <form method="POST" action="/add-to-cart/{{ item.id }}/">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="1" min="1" style="width:60px;">
+        </td>
+
+        <td>
+                <button type="submit">Add to Cart</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+
+<p style="text-align:center;">No items available!</p>
+
+{% endif %}
+
+<div style="text-align:center; margin-top:20px;">
+    <a href="/cart/" style="padding:10px 20px; background:#2a5298; color:white; text-decoration:none; border-radius:8px;">
+        🛒 View Cart
+    </a>
+</div>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sports Events</title>
+</head>
+
+<body>
+
+<h1>Sports Events</h1>
+
+{% for event in events %}
+
+<h2>{{ event.name }}</h2>
+<p>Location: {{ event.location }}</p>
+<p>Date: {{ event.date }}</p>
+<p>Ticket Price: ₹{{ event.ticket_price }}</p>
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

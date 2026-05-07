@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Turf Booking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            margin: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+            color: #2a5298;
+        }
+
+        .price {
+            font-weight: bold;
+            color: green;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>⚽ Turf Booking</h2>
+
+<div class="container">
+
+{% for turf in turfs %}
+    <div class="card">
+
+        {% if turf.image %}
+            <img src="{{ turf.image.url }}">
+        {% else %}
+            <img src="https://via.placeholder.com/300x180?text=Turf">
+        {% endif %}
+
+        <div class="card-content">
+            <h3>{{ turf.name }}</h3>
+            <p>{{ turf.location }}</p>
+            <p class="price">₹ {{ turf.price_per_hour }} / hour</p>
+
+            <form method="POST" action="{% url 'book_turf' turf.id %}">
+                {% csrf_token %}
+                <input type="date" name="date" required>
+                <input type="time" name="time" required>
+
+                <button type="submit">Book Now</button>
+            </form>
+        </div>
+
+    </div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 320px;
+            margin: 100px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        input, textarea {
+            width: 90%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>💳 Select Payment Method</h2>
+
+    <!-- Payment Options -->
+    <button onclick="showUPI()">UPI</button>
+    <button onclick="showUPI()">PhonePe</button>
+    <button onclick="showUPI()">Google Pay</button>
+    <button onclick="showCOD()">Cash on Delivery</button>
+
+    <!-- UPI Section -->
+    <div id="upiSection" class="hidden">
+        <h3>Pay using UPI</h3>
+        <button>Pay Now</button>
+    </div>
+
+    <!-- COD Section -->
+    <div id="codSection" class="hidden">
+        <h3>Enter Delivery Address</h3>
+
+        <form>
+            <input type="text" placeholder="Full Name" required><br>
+            <textarea placeholder="Address" required></textarea><br>
+            <input type="text" placeholder="Phone Number" required><br>
+
+            <button type="submit" style="background:green;">
+                Place Order
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    function showUPI() {
+        document.getElementById("upiSection").style.display = "block";
+        document.getElementById("codSection").style.display = "none";
+    }
+
+    function showCOD() {
+        document.getElementById("codSection").style.display = "block";
+        document.getElementById("upiSection").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
